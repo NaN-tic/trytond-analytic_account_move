@@ -185,3 +185,19 @@ class AnalyticAccountLineTemplate(ModelSQL, ModelView):
     @staticmethod
     def default_company():
         return Transaction().context.get('company')
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.account:
+            parts.append(self.account.rec_name)
+        if self.line:
+            parts.append(self.line.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('account.rec_name', *clause[1:]),
+            ('line.rec_name', *clause[1:]),
+            ]
