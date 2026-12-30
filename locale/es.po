@@ -76,3 +76,15 @@ msgstr "Plantilla línea cuenta analítica"
 msgctxt "view:analytic_account.line.template:"
 msgid "Analytic Account Line Templates"
 msgstr "Plantillas línea cuenta analítica"
+
+msgctxt "field:account.move.line,company:"
+msgid "Company"
+msgstr "Empresa"
+
+msgctxt "model:analytic_account.line.template,string:"
+msgid "Analytic Account Line Template"
+msgstr "Plantilla de línea de cuenta analítica"
+
+msgctxt "model:ir.rule.group,name:rule_group_analytic_account_line_template"
+msgid "User in company"
+msgstr "Usuario de la empresa"
